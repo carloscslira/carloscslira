@@ -2,567 +2,819 @@
 <html lang="pt-BR">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16897215230"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-16897215230');
-  </script>
-
-  <!--
-    CORREÇÃO 1: REMOVIDO o snippet de conversão do <head>.
-    O evento de conversão agora é disparado APENAS quando o paciente
-    clica no botão de agendamento via WhatsApp (ver função trackWhatsAppConversion abaixo).
-    Antes: toda visita contava como conversão — dados inflados.
-    Agora: só cliques reais no WhatsApp são conversões.
-  -->
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-K3RBHMK6');</script>
-  <!-- End Google Tag Manager -->
-
   <meta charset="UTF-8">
+  <script src="./assets/js/consent.js?v=20261210"></script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. Carlos Lira — Neurocirurgião em Fortaleza | Coluna, Dor e Neurocirurgia Vascular</title>
 
-  <!--
-    CORREÇÃO 2: Meta tags adicionadas para SEO e Google Ads Quality Score.
-  -->
-  <meta name="description" content="Dr. Carlos Cezar Sousa de Lira — Neurocirurgião em Fortaleza, CE. Especialista em neurocirurgia vascular, cirurgia de coluna, tratamento da dor. Doutorado pela UNESP. Aceita convênios. Agende sua consulta.">
+  <meta name="description" content="Dr. Carlos Cezar Sousa de Lira (CRM-CE 15597 | RQE 15534) — Neurocirurgião em Fortaleza, CE. Especialista em neurocirurgia vascular, cirurgia de coluna e tratamento da dor. Doutorado pela UNESP e Pós-graduação pelo Hospital Sírio-Libanês.">
   <meta name="keywords" content="neurocirurgião Fortaleza, neurocirurgia vascular, hérnia de disco, tratamento dor, cirurgia coluna, aneurisma cerebral, Dr Carlos Lira">
   <meta name="author" content="Dr. Carlos Cezar Sousa de Lira">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://drcarloslira.com.br/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Dr. Carlos Lira — Neurocirurgião em Fortaleza">
+  <meta property="og:title" content="Dr. Carlos Lira — Neurocirurgião em Fortaleza (CRM-CE 15597 | RQE 15534)">
   <meta property="og:description" content="Neurocirurgião especialista em coluna, dor e neurocirurgia vascular. Doutorado pela UNESP. Fellowship em Neurocirurgia Vascular. Pós-graduação em Dor pelo Sírio-Libanês.">
   <meta property="og:url" content="https://drcarloslira.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://drcarloslira.com.br/assets/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dr. Carlos Cezar Sousa de Lira, neurocirurgião em Fortaleza">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!--
-    CORREÇÃO 3: Dados estruturados Schema.org (Physician).
-    Ajuda o Google a entender o perfil do médico e exibir rich snippets.
-  -->
+  <!-- Dados estruturados Schema.org (Physician & Thesis) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Physician",
-    "name": "Dr. Carlos Cezar Sousa de Lira",
-    "description": "Neurocirurgião em Fortaleza, CE. Especialista em neurocirurgia vascular, cirurgia de coluna e tratamento da dor.",
-    "url": "https://drcarloslira.com.br/",
-    "telephone": "+558532240755",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Rua Costa Barros, 2373",
-      "addressLocality": "Fortaleza",
-      "addressRegion": "CE",
-      "postalCode": "60160-281",
-      "addressCountry": "BR"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -3.733129,
-      "longitude": -38.502601
-    },
-    "medicalSpecialty": [
-      "Neurocirurgia",
-      "Neurocirurgia Vascular",
-      "Tratamento da Dor"
-    ],
-    "alumniOf": [
+    "@graph": [
       {
-        "@type": "CollegeOrUniversity",
-        "name": "Universidade Federal do Ceará (UFC)"
+        "@type": "Physician",
+        "@id": "https://drcarloslira.com.br/#physician",
+        "name": "Dr. Carlos Cezar Sousa de Lira",
+        "description": "Neurocirurgião em Fortaleza, CE (CRM-CE 15597 | RQE 15534). Especialista em neurocirurgia vascular, cirurgia de coluna, patologias cerebrais e tratamento da dor.",
+        "url": "https://drcarloslira.com.br/",
+        "image": "https://drcarloslira.com.br/assets/images/foto-cc-social.jpg",
+        "telephone": "+558532240755",
+        "identifier": [
+          {
+            "@type": "PropertyValue",
+            "propertyID": "CRM-CE",
+            "value": "15597"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "RQE",
+            "value": "15534"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Costa Barros, 2377 — Aldeota",
+          "addressLocality": "Fortaleza",
+          "addressRegion": "CE",
+          "postalCode": "60160-281",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -3.733129,
+          "longitude": -38.502601
+        },
+        "medicalSpecialty": [
+          "Neurocirurgia",
+          "Neurocirurgia Vascular",
+          "Cirurgia da Coluna Vertebral",
+          "Tratamento da Dor"
+        ],
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidade Federal do Ceará (UFC)"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidade Estadual Paulista Júlio de Mesquita Filho (UNESP)"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Hospital de Transplantes Euryclides de J. Zerbini"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Hospital Sírio-Libanês"
+          }
+        ],
+        "memberOf": {
+          "@type": "MedicalOrganization",
+          "name": "Sociedade Brasileira de Neurocirurgia (SBN)"
+        }
       },
       {
-        "@type": "CollegeOrUniversity",
-        "name": "Universidade Estadual Paulista (UNESP)"
+        "@type": "Thesis",
+        "headline": "Fluidoterapia guiada por metas versus fluidoterapia convencional em adultos submetidos a procedimentos neurocirúrgicos: revisão sistemática e metanálise",
+        "author": {
+          "@id": "https://drcarloslira.com.br/#physician"
+        },
+        "publisher": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidade Estadual Paulista Júlio de Mesquita Filho (UNESP)"
+        },
+        "inSupportOf": "Doutorado em Anestesiologia (UNESP)",
+        "datePublished": "2024",
+        "inLanguage": "pt-BR"
       }
-    ],
-    "memberOf": {
-      "@type": "MedicalOrganization",
-      "name": "Sociedade Brasileira de Neurocirurgia (SBN)"
-    }
+    ]
   }
   </script>
 
-  <!-- favicon -->
+  <!-- Favicon -->
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
 
-  <!-- custom css link -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <!-- correções css -->
-  <link rel="stylesheet" href="./assets/css/fixes.css">
-
-  <!-- google font link -->
+  <!-- Google Fonts: Lora (Serif Editorial) & Plus Jakarta Sans (Sans Clínica) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!--
-    CORREÇÃO 4: Função de rastreamento de conversão.
-    Dispara o evento de conversão SOMENTE quando o usuário clica em um link de WhatsApp.
-  -->
-  <script>
-    function trackWhatsAppConversion() {
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-          'send_to': 'AW-16897215230/1qqXCK3QrqMaEP6VnPk-',
-          'value': 1.0,
-          'currency': 'BRL'
-        });
-      }
-    }
-  </script>
+  <!-- Folhas de estilo -->
+  <link rel="stylesheet" href="./assets/css/style.css?v=20261210">
+  <link rel="stylesheet" href="./assets/css/fixes.css?v=20261210">
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3RBHMK6"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
-  <!-- #MAIN -->
-  <main>
+  <!-- Acessibilidade WCAG 2.2 AA: Skip Link -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-    <!-- #SIDEBAR -->
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="./assets/images/foto-cc.png" alt="Dr. Carlos Lira — Neurocirurgião" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Dr. Carlos Cezar Sousa de Lira">Dr. Carlos Cezar Sousa de Lira</h1>
-          <p class="title">Neurocirurgião</p>
-          <!--
-            CORREÇÃO 5: CRM e RQE adicionados de forma visível.
-            IMPORTANTE: Substitua os números abaixo pelos valores reais.
-          -->
-          <p class="crm-badge">CRM-CE XXXXX | RQE XXXXX</p>
+  <!-- ========================================================================
+       CABEÇALHO INSTITUCIONAL FIXO (STICKY HEADER)
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-identity" aria-label="Dr. Carlos Cezar Sousa de Lira — Início">
+        <img src="./assets/images/foto-cc-avatar.webp" alt="Dr. Carlos Lira" class="brand-avatar" width="46" height="46">
+        <div class="brand-text">
+          <span class="brand-name">Dr. Carlos Lira</span>
+          <span class="brand-credentials">Neurocirurgião <span>CRM-CE 15597 | RQE 15534</span></span>
         </div>
+      </a>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Contatos</span>
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-      </div>
+      <button class="mobile-menu-toggle" type="button" data-mobile-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menu de navegação">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
 
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="logo-whatsapp"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">WhatsApp</p>
-              <a href="https://wa.me/5585996382409"
-                 class="contact-link"
-                 onclick="trackWhatsAppConversion()"
-                 target="_blank"
-                 rel="noopener">
-                Agendar Consulta!
-              </a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="call-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Telefone</p>
-              <a href="tel:+558532240755" class="contact-link">(85) 3224-0755</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Localização</p>
-              <p class="contact-link">Rua Costa Barros, 2373 — Aldeota, Fortaleza-CE</p>
-            </div>
-          </li>
+      <nav id="primary-navigation" class="primary-nav" data-primary-nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link active" aria-current="true">Início</a></li>
+          <li><a href="#especialidades" class="nav-link">Especialidades</a></li>
+          <li><a href="#trajetoria" class="nav-link">Trajetória</a></li>
+          <li><a href="#producao-cientifica" class="nav-link">Artigos</a></li>
+          <li><a href="#convenios" class="nav-link">Convênios</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
         </ul>
 
-        <div class="separator"></div>
+        <div class="header-actions">
+          <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira."
+             class="btn btn-primary btn-sm"
+             target="_blank"
+             rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Agendar Consulta</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-        <!--
-          CORREÇÃO 6: Links de redes sociais — substitua # pelas URLs reais.
-          Se não tiver perfil na rede, remova o <li> correspondente.
-        -->
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://www.instagram.com/SEU_PERFIL/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-          <!-- Adicione outros se existirem:
-          <li class="social-item">
-            <a href="https://www.facebook.com/SEU_PERFIL/" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-          -->
-        </ul>
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL
+       ======================================================================== -->
+  <main id="main-content">
 
-      </div>
+    <!-- 1. HERO SECTION INSTITUCIONAL -->
+    <section id="inicio" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content-col">
+          <div class="hero-badge-row">
+            <span class="institutional-pill">CRM-CE 15597 • RQE 15534</span>
+            <span class="institutional-pill gold">Membro Titular SBN</span>
+          </div>
 
-    </aside>
+          <h1 id="hero-heading" class="hero-title">Dr. Carlos Lira</h1>
+          <p class="hero-role">Neurocirurgião em Fortaleza • Doutor pela UNESP</p>
 
-    <!-- #main-content -->
-    <div class="main-content">
+          <p class="hero-lead">
+            Avaliação e tratamento de doenças do cérebro e da coluna, aneurismas e dor persistente. Cuidado individualizado, com explicação das opções de tratamento em cada consulta.
+          </p>
 
-      <!-- #NAVBAR -->
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link>Sobre</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Currículo</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Convênios</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contato</button>
-          </li>
-          <li id="wpp-contato" class="navbar-item">
-            <a href="https://wa.me/5585996382409"
+          <div class="hero-cta-group">
+            <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira."
+               class="btn btn-primary"
                target="_blank"
-               rel="noopener"
-               title="Agendar consulta via WhatsApp"
-               onclick="trackWhatsAppConversion()">
-              <svg fill="#FFF" width="40px" height="40px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="background-color:#1BD741; padding: 10px; border-radius: 15px;">
-                <path d="m15.271 13.21c.578.185 1.078.416 1.543.7l-.031-.018c.529.235.986.51 1.403.833l-.015-.011c.02.061.032.13.032.203 0 .011 0 .021-.001.032v-.001c-.015.429-.11.832-.271 1.199l.008-.021c-.231.463-.616.82-1.087 1.01l-.014.005c-.459.243-1.001.393-1.576.411h-.006c-1.1-.146-2.094-.484-2.988-.982l.043.022c-1.022-.468-1.895-1.083-2.636-1.829l-.001-.001c-.824-.857-1.579-1.795-2.248-2.794l-.047-.074c-.636-.829-1.041-1.866-1.1-2.995l-.001-.013v-.124c.032-.975.468-1.843 1.144-2.447l.003-.003c.207-.206.491-.335.805-.341h.001c.101.003.198.011.292.025l-.013-.002c.087.013.188.021.292.023h.003c.019-.002.04-.003.062-.003.13 0 .251.039.352.105l-.002-.001c.107.118.189.261.238.418l.002.008q.124.31.512 1.364c.135.314.267.701.373 1.099l.014.063c-.076.361-.268.668-.533.889l-.003.002q-.535.566-.535.72c.004.088.034.168.081.234l-.001-.001c.405.829.936 1.533 1.576 2.119l.005.005c.675.609 1.446 1.132 2.282 1.54l.059.026c.097.063.213.103.339.109h.002q.233 0 .838-.752t.804-.752zm-3.147 8.216h.022c1.357 0 2.647-.285 3.814-.799l-.061.024c2.356-.994 4.193-2.831 5.163-5.124l.024-.063c.49-1.113.775-2.411.775-3.775s-.285-2.662-.799-3.837l.024.062c-.994-2.356-2.831-4.193-5.124-5.163l-.063-.024c-1.113-.49-2.411-.775-3.775-.775s-2.662.285-3.837.799l.062-.024c-2.356.994-4.193 2.831-5.163 5.124l-.024.063c-.49 1.117-.775 2.419-.775 3.787 0 2.141.698 4.12 1.879 5.72l-.019-.026-1.225 3.613 3.752-1.194c1.49 1.01 3.327 1.612 5.305 1.612h.047zm0-21.426h.033c1.628 0 3.176.342 4.575.959l-.073-.029c2.825 1.197 5.028 3.4 6.196 6.149l.029.076c.588 1.337.93 2.896.93 4.535s-.342 3.198-.959 4.609l.029-.074c-1.197 2.825-3.4 5.028-6.149 6.196l-.076.029c-1.327.588-2.875.93-4.503.93-.011 0-.023 0-.034 0h.002c-.016 0-.034 0-.053 0-2.059 0-3.992-.541-5.664-1.488l.057.03-6.465 2.078 2.109-6.279c-1.051-1.714-1.674-3.789-1.674-6.01 0-1.646.342-3.212.959-4.631l-.029.075c1.197-2.825 3.4-5.028 6.149-6.196l.076-.029c1.327-.588 2.875-.93 4.503-.93h.033-.002z"/>
+               rel="noopener noreferrer">
+              <span>Agendar Consulta via WhatsApp</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-          </li>
-        </ul>
-      </nav>
+            <a href="#especialidades" class="btn btn-secondary">
+              <span>Áreas de Atuação</span>
+            </a>
+          </div>
+          <p class="hero-location">Clínica Neurocirúrgica de Fortaleza • Aldeota<br>Atendimento particular e por convênios. <a href="#contato">Ver localização e contato</a></p>
+        </div>
 
-      <!--
-        =====================================================
-        #ABOUT
-        =====================================================
-      -->
-      <article class="about active" data-page="sobre">
+        <div class="hero-portrait-col">
+          <figure class="portrait-frame">
+            <div class="portrait-img-wrapper">
+              <img src="./assets/images/foto-cc-800.webp"
+                   srcset="./assets/images/foto-cc-400.webp 400w, ./assets/images/foto-cc-800.webp 800w"
+                   sizes="(max-width: 640px) 230px, (max-width: 1024px) 292px, 370px"
+                   alt="Retrato institucional do Dr. Carlos Cezar Sousa de Lira, Neurocirurgião"
+                   width="400"
+                   height="500"
+                   fetchpriority="high">
+            </div>
+            <figcaption class="portrait-caption">
+              <strong>Dr. Carlos Cezar Sousa de Lira</strong>
+              <span>Membro Titular da Sociedade Brasileira de Neurocirurgia (SBN)</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-        <header>
-          <h2 class="h2 article-title">Sobre mim</h2>
+    <!-- 2. ÁREAS DE ATUAÇÃO / ESPECIALIDADES -->
+    <section id="especialidades" class="section-padding" aria-labelledby="especialidades-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Especialidades Médicas</span>
+          <h2 id="especialidades-heading" class="section-title">Áreas de Atuação em Neurocirurgia</h2>
+          <p class="section-subtitle">
+            Conheça as condições atendidas e as opções de cuidado para o cérebro, a coluna e a dor persistente.
+          </p>
         </header>
 
-        <section class="about-text">
-          <p>Dr. Carlos Lira é médico graduado pela Universidade Federal do Ceará (UFC).
-          Realizou residência em Neurocirurgia na Universidade Estadual Paulista (UNESP),
-          onde também concluiu o Doutorado no programa de pós-graduação da Universidade.</p>
+        <div class="specialties-grid">
 
-          <p>Após a residência médica, realizou o fellowship em Neurocirurgia Vascular no
-          Hospital de Transplantes Euryclides de J. Zerbini, onde também fez parte do corpo
-          clínico e atuou como médico assistente.</p>
-
-          <p>No intuito de aprimorar o atendimento e tratamento dos pacientes com dor, realizou
-          ainda a pós-graduação em Dor pelo Hospital Sírio Libanês. Além disso, é membro titular
-          da Sociedade Brasileira de Neurocirurgia (SBN).</p>
-        </section>
-
-        <!-- Especialidades -->
-        <section class="service">
-
-          <h3 class="h3 service-title">Especialidades</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/brain1.svg" alt="Neurocirurgia Vascular" width="60" height="60">
+          <!-- Card 1: Neurocirurgia Vascular -->
+          <article class="specialty-card">
+            <div class="specialty-card-header">
+              <div class="specialty-icon-box">
+                <img src="./assets/images/brain1.svg" alt="" width="44" height="44" aria-hidden="true">
               </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">
-                  <a href="./paginas/neurocirurgia-vascular/">Neurocirurgia Vascular - Microcirurgia</a>
-                </h4>
-                <ol class="service-item-text">
-                  <li>Aneurismas Cerebrais;</li>
-                  <li>Malformações Arteriovenosas Cerebrais;</li>
-                  <li>Cavernomas Cerebrais;</li>
-                  <li>Doença de Moyamoya;</li>
-                  <li>Espasmo Hemifacial.</li>
-                </ol>
+              <div>
+                <h3 class="specialty-card-title">
+                  <a href="./paginas/neurocirurgia-vascular/">Neurocirurgia Vascular — Microcirurgia</a>
+                </h3>
+                <p class="specialty-card-subtitle">Tratamento microcirúrgico de patologias cerebrovasculares</p>
               </div>
-            </li>
+            </div>
 
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/brain2.svg" alt="Patologias Cerebrais" width="60" height="60">
+            <ul class="specialty-conditions-list" aria-label="Patologias tratadas em Neurocirurgia Vascular">
+              <li>Aneurismas Cerebrais</li>
+              <li>Malformações Arteriovenosas Cerebrais</li>
+              <li>Cavernomas Cerebrais</li>
+              <li>Doença de Moyamoya</li>
+              <li>Espasmo Hemifacial</li>
+            </ul>
+
+            <div class="specialty-card-footer">
+              <a href="./paginas/neurocirurgia-vascular/" class="specialty-link">
+                <span>Saiba mais sobre Neurocirurgia Vascular</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Patologias Cerebrais -->
+          <article class="specialty-card">
+            <div class="specialty-card-header">
+              <div class="specialty-icon-box">
+                <img src="./assets/images/brain2.svg" alt="" width="44" height="44" aria-hidden="true">
               </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">
+              <div>
+                <h3 class="specialty-card-title">
                   <a href="./paginas/patologias-cerebrais/">Patologias Cerebrais</a>
-                </h4>
-                <ol class="service-item-text">
-                  <li>Tumores Cerebrais;</li>
-                  <li>Hemorragias Cranianas;</li>
-                  <li>Hematoma Subdural Crônico;</li>
-                  <li>Hidrocefalia;</li>
-                  <li>Neuralgia do Trigêmeo.</li>
-                </ol>
+                </h3>
+                <p class="specialty-card-subtitle">Abordagem neurocirúrgica de lesões cranianas e nervos cranianos</p>
               </div>
-            </li>
+            </div>
 
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/coluna.svg" alt="Patologias da Coluna" width="60" height="60">
+            <ul class="specialty-conditions-list" aria-label="Patologias Cerebrais tratadas">
+              <li>Tumores Cerebrais</li>
+              <li>Hemorragias Cranianas</li>
+              <li>Hematoma Subdural Crônico</li>
+              <li>Hidrocefalia</li>
+              <li>Neuralgia do Trigêmeo</li>
+            </ul>
+
+            <div class="specialty-card-footer">
+              <a href="./paginas/patologias-cerebrais/" class="specialty-link">
+                <span>Saiba mais sobre Patologias Cerebrais</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Patologias da Coluna -->
+          <article class="specialty-card">
+            <div class="specialty-card-header">
+              <div class="specialty-icon-box">
+                <img src="./assets/images/coluna.svg" alt="" width="44" height="44" aria-hidden="true">
               </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">
+              <div>
+                <h3 class="specialty-card-title">
                   <a href="./paginas/coluna/">Patologias da Coluna</a>
-                </h4>
-                <ol class="service-item-text">
-                  <li>Hérnia de disco;</li>
-                  <li>Tumores vertebrais e medulares;</li>
-                  <li>Doença Degenerativa da Coluna;</li>
-                  <li>Espondilolistese;</li>
-                  <li>Fraturas da Coluna Vertebral.</li>
-                </ol>
+                </h3>
+                <p class="specialty-card-subtitle">Técnicas microcirúrgicas e minimamente invasivas para a coluna vertebral</p>
               </div>
-            </li>
+            </div>
 
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/pain.svg" alt="Tratamento da Dor" width="60" height="60">
+            <ul class="specialty-conditions-list" aria-label="Patologias da Coluna tratadas">
+              <li>Hérnia de disco</li>
+              <li>Tumores vertebrais e medulares</li>
+              <li>Doença Degenerativa da Coluna</li>
+              <li>Espondilolistese</li>
+              <li>Fraturas da Coluna Vertebral</li>
+            </ul>
+
+            <div class="specialty-card-footer">
+              <a href="./paginas/coluna/" class="specialty-link">
+                <span>Saiba mais sobre Cirurgia de Coluna</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Tratamento da Dor -->
+          <article class="specialty-card">
+            <div class="specialty-card-header">
+              <div class="specialty-icon-box">
+                <img src="./assets/images/pain.svg" alt="" width="44" height="44" aria-hidden="true">
               </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">
+              <div>
+                <h3 class="specialty-card-title">
                   <a href="./paginas/tratamento-dor/">Tratamento da Dor</a>
-                </h4>
-                <ol class="service-item-text">
-                  <li><a href="./paginas/dorlombar/">Dor lombar;</a></li>
-                  <li>Dor cervical;</li>
-                  <li>Dor no quadril;</li>
-                  <li>Dor no joelho;</li>
-                  <li>Dor miofascial;</li>
-                  <li>Dores crônicas;</li>
-                  <li>Cefaleias;</li>
-                </ol>
+                </h3>
+                <p class="specialty-card-subtitle">Manejo clínico e intervencionista da dor aguda e crônica</p>
               </div>
-            </li>
+            </div>
 
-          </ul>
-        </section>
+            <ul class="specialty-conditions-list" aria-label="Condições dolorosas tratadas">
+              <li><a href="./paginas/dorlombar/">Dor lombar (Guia completo)</a></li>
+              <li>Dor cervical</li>
+              <li>Dor no quadril</li>
+              <li>Dor no joelho</li>
+              <li>Dor miofascial</li>
+              <li>Dores crônicas</li>
+              <li>Cefaleias</li>
+            </ul>
 
-        <!--
-          CORREÇÃO 7: REMOVIDA a seção de testimonials com placeholder "Daniel Lewis".
-          Quando houver depoimentos reais de pacientes (com consentimento conforme CFM),
-          reative esta seção com conteúdo verdadeiro.
-        -->
+            <div class="specialty-card-footer">
+              <a href="./paginas/tratamento-dor/" class="specialty-link">
+                <span>Saiba mais sobre Tratamento da Dor</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
 
-      </article>
+        </div>
+      </div>
+    </section>
 
-      <!--
-        =====================================================
-        #RESUME
-        =====================================================
-      -->
-      <article class="resume" data-page="currículo">
-
-        <header>
-          <h2 class="h2 article-title">Currículo</h2>
+    <!-- 3. SOBRE MIM & TRAJETÓRIA PROFISSIONAL / CREDENCIAIS -->
+    <section id="trajetoria" class="section-padding section-subtle" aria-labelledby="trajetoria-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Perfil Profissional &amp; Currículo</span>
+          <h2 id="trajetoria-heading" class="section-title">Sobre o Dr. Carlos Lira e Trajetória Acadêmica</h2>
+          <p class="section-subtitle">
+            Formação consolidada em centros universitários e hospitalares de referência nacional em São Paulo e no Ceará.
+          </p>
         </header>
 
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+        <!-- Biografia Institucional -->
+        <div class="about-overview-card">
+          <div class="about-overview-grid">
+            <div class="about-prose">
+              <p>
+                <strong>Dr. Carlos Lira</strong> é médico graduado pela <strong>Universidade Federal do Ceará (UFC)</strong>. Realizou residência em Neurocirurgia na <strong>Universidade Estadual Paulista (UNESP)</strong>, onde também concluiu o <strong>Doutorado</strong> no programa de pós-graduação da Universidade.
+              </p>
+              <p>
+                Após a residência médica, realizou o <strong>fellowship em Neurocirurgia Vascular</strong> no <strong>Hospital de Transplantes Euryclides de J. Zerbini</strong>, em São Paulo, onde também fez parte do corpo clínico e atuou como médico assistente.
+              </p>
+              <p>
+                No intuito de aprimorar o atendimento e tratamento dos pacientes com dor, realizou ainda a <strong>pós-graduação em Dor pelo Hospital Sírio-Libanês</strong>. Além disso, é <strong>membro titular da Sociedade Brasileira de Neurocirurgia (SBN)</strong>.
+              </p>
             </div>
-            <h3 class="h3">Formação</h3>
+
+            <aside class="institutional-summary-box" aria-label="Resumo de credenciais médicas">
+              <h3>Identificação Profissional</h3>
+              <dl class="summary-detail-list">
+                <div class="summary-detail-item">
+                  <dt class="summary-detail-label">Nome Completo</dt>
+                  <dd class="summary-detail-value">Dr. Carlos Cezar Sousa de Lira</dd>
+                </div>
+                <div class="summary-detail-item">
+                  <dt class="summary-detail-label">Registros Oficiais</dt>
+                  <dd class="summary-detail-value">CRM-CE 15597 | RQE 15534</dd>
+                </div>
+                <div class="summary-detail-item">
+                  <dt class="summary-detail-label">Titulação Científica</dt>
+                  <dd class="summary-detail-value">Doutor pela UNESP (Neurocirurgia)</dd>
+                </div>
+                <div class="summary-detail-item">
+                  <dt class="summary-detail-label">Sociedade Médica</dt>
+                  <dd class="summary-detail-value">Membro Titular — Sociedade Brasileira de Neurocirurgia (SBN)</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Linha do Tempo: Formação e Experiência -->
+        <div class="trajectory-columns">
+
+          <!-- Coluna 1: Formação Acadêmica -->
+          <div class="trajectory-panel">
+            <div class="trajectory-panel-header">
+              <div class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+              <h3>Formação Acadêmica</h3>
+            </div>
+
+            <ol class="academic-timeline">
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2022 — 2024</span>
+                <h4 class="timeline-institution">Hospital Sírio-Libanês</h4>
+                <p class="timeline-role">Especialização em Cuidado ao Paciente com Dor.</p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2019 — 2024</span>
+                <h4 class="timeline-institution">Universidade Estadual Paulista Júlio de Mesquita Filho — UNESP</h4>
+                <p class="timeline-role">
+                  Doutorado em Anestesiologia na área de Neurocirurgia. Título: <em>Fluidoterapia guiada por metas versus fluidoterapia convencional em adultos submetidos a procedimentos neurocirúrgicos: revisão sistemática e metanálise</em>.
+                </p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2021 — 2022</span>
+                <h4 class="timeline-institution">Hospital de Transplantes Euryclides de J. Zerbini</h4>
+                <p class="timeline-role">Fellowship em Neurocirurgia Vascular.</p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2016 — 2021</span>
+                <h4 class="timeline-institution">Universidade Estadual Paulista Júlio de Mesquita Filho — UNESP</h4>
+                <p class="timeline-role">Residência Médica em Neurocirurgia.</p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2008 — 2014</span>
+                <h4 class="timeline-institution">Universidade Federal do Ceará — UFC</h4>
+                <p class="timeline-role">Graduação em Medicina.</p>
+              </li>
+            </ol>
           </div>
 
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Universidade Federal do Ceará</h4>
-              <span>2008 — 2014</span>
-              <p class="timeline-text">Graduação em Medicina.</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Universidade Estadual Paulista Júlio de Mesquita Filho - UNESP</h4>
-              <span>2016 — 2021</span>
-              <p class="timeline-text">Residência Médica em Neurocirurgia.</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Universidade Estadual Paulista Júlio de Mesquita Filho - UNESP</h4>
-              <span>2019 — 2024</span>
-              <p class="timeline-text">
-                Doutorado em Anestesiologia na área de Neurocirurgia.
-                Título: Fluidoterapia guiada por metas versus fluidoterapia convencional em adultos submetidos a procedimentos neurocirúrgicos: revisão sistemática e metanálise.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Hospital de Transplantes Euryclides de J. Zerbini</h4>
-              <span>2021 — 2022</span>
-              <p class="timeline-text">Fellowship em Neurocirurgia Vascular.</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Hospital Sírio-Libanês</h4>
-              <span>2022 — 2024</span>
-              <p class="timeline-text">Especialização em Cuidado ao Paciente com Dor.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+          <!-- Coluna 2: Experiência Profissional -->
+          <div class="trajectory-panel">
+            <div class="trajectory-panel-header">
+              <div class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </div>
+              <h3>Experiência Profissional</h3>
             </div>
-            <h3 class="h3">Experiência</h3>
+
+            <ol class="academic-timeline">
+              <li class="academic-timeline-item">
+                <span class="timeline-period">Atuação Atual</span>
+                <h4 class="timeline-institution">Clínica Neurocirúrgica de Fortaleza</h4>
+                <p class="timeline-role">
+                  Atendimento clínico e cirúrgico em Neurocirurgia Vascular, Cirurgia de Coluna, Patologias Cerebrais e Tratamento da Dor em Fortaleza-CE.
+                </p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2022 — 2023</span>
+                <h4 class="timeline-institution">Hospital de Transplantes Euryclides de J. Zerbini (SP)</h4>
+                <p class="timeline-role">
+                  Atuou como Neurocirurgião Vascular e médico assistente integrante do corpo clínico.
+                </p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2022 — 2023</span>
+                <h4 class="timeline-institution">Hospital Militar de Área de São Paulo — Exército Brasileiro</h4>
+                <p class="timeline-role">
+                  Atuou como Neurocirurgião Vascular e Neurocirurgião Geral no Hospital Militar da Área de São Paulo enquanto serviu como 2º Tenente Médico Temporário do Exército Brasileiro.
+                </p>
+              </li>
+
+              <li class="academic-timeline-item">
+                <span class="timeline-period">2021 — 2023</span>
+                <h4 class="timeline-institution">Hospital Geral de Guarulhos (SP)</h4>
+                <p class="timeline-role">
+                  Atuou como Neurocirurgião plantonista na emergência neurocirúrgica do Hospital Geral de Guarulhos.
+                </p>
+              </li>
+            </ol>
           </div>
 
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Neurocirurgião Vascular</h4>
-              <span>2022 — 2023</span>
-              <p class="timeline-text">
-                Atuou como Neurocirurgião Vascular no Hospital de Transplantes Euryclides de J. Zerbini.
-              </p>
-            </li>
+        </div>
+      </div>
+    </section>
 
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Neurocirurgião Vascular</h4>
-              <span>2022 — 2023</span>
-              <p class="timeline-text">
-                Atuou como Neurocirurgião Vascular e Neurocirurgião Geral no Hospital Militar da Área de São Paulo enquanto serviu como 2º Tenente Médico Temporário do Exército Brasileiro.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Neurocirurgião Geral</h4>
-              <span>2021 — 2023</span>
-              <p class="timeline-text">
-                Atuou como Neurocirurgião plantonista na emergência do Hospital Geral de Guarulhos.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-      </article>
-
-      <!--
-        =====================================================
-        #CONVÊNIOS
-        =====================================================
-      -->
-      <article class="blog" data-page="convênios">
-
-        <header>
-          <h2 class="h2 article-title">Convênios</h2>
+    <!-- 4. ARTIGOS E CONTEÚDO EDUCATIVO -->
+    <section id="producao-cientifica" class="section-padding" aria-labelledby="ciencia-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Educação em Saúde</span>
+          <h2 id="ciencia-heading" class="section-title">Artigos e Textos Informativos</h2>
+          <p class="section-subtitle">
+            Informações para ajudar pacientes e familiares a entender as condições atendidas e preparar suas dúvidas para a consulta.
+          </p>
         </header>
 
-        <section class="clients">
-          <ul class="clients-list">
-            <li class="clients-item"><img src="./assets/images/Logo-abertta.png" alt="Abertta Saúde"></li>
-            <li class="clients-item"><img src="./assets/images/Amil.png" alt="AMIL"></li>
-            <li class="clients-item"><img src="./assets/images/assefaz-logo.png" alt="Assefaz"></li>
-            <li class="clients-item"><img src="./assets/images/banco-central-logo.png" alt="Banco Central"></li>
-            <li class="clients-item"><img src="./assets/images/logo-bradesco.png" alt="Bradesco Saúde"></li>
-            <li class="clients-item"><img src="./assets/images/cafaz-logo.png" alt="Cafaz"></li>
-            <li class="clients-item"><img src="./assets/images/Camed-logo.png" alt="Camed Saúde"></li>
-            <li class="clients-item"><img src="./assets/images/capesesp-logo.png" alt="Capesesp"></li>
-            <li class="clients-item"><img src="./assets/images/logo-cassi.png" alt="Cassi"></li>
-            <li class="clients-item"><img src="./assets/images/Conab-logo.png" alt="Conab"></li>
-            <li class="clients-item"><img src="./assets/images/fachesf-logo.png" alt="Fachesf"></li>
-            <li class="clients-item"><img src="./assets/images/famed-logo.png" alt="Famed"></li>
-            <li class="clients-item"><img src="./assets/images/fusex-logo.png" alt="Fusex"></li>
-            <li class="clients-item"><img src="./assets/images/fusma-logo-1.png" alt="Fusma"></li>
-            <li class="clients-item"><img src="./assets/images/Geap-Saude-logo.png" alt="Geap Saúde"></li>
-            <li class="clients-item"><img src="./assets/images/petrobras-logo.png" alt="Petrobras"></li>
-            <li class="clients-item"><img src="./assets/images/postal-saude-logo.png" alt="Postal Saúde"></li>
-            <li class="clients-item"><img src="./assets/images/saude-caixa-logo.png" alt="Saúde Caixa"></li>
-            <li class="clients-item"><img src="./assets/images/sulamerica-logo.png" alt="Sulamérica Saúde"></li>
+        <!-- Guias e Artigos Informativos para Pacientes -->
+        <div class="educational-articles-grid">
+          <article class="article-card">
+            <span class="article-tag">Artigo &amp; Guia Terapêutico</span>
+            <h3><a href="./paginas/dorlombar/">Dor Lombar: Causas, Prevenção e Tratamentos Minimamente Invasivos</a></h3>
+            <p>
+              Entenda o que pode causar dor nas costas, quais sinais exigem atenção imediata e como as opções de tratamento são avaliadas.
+            </p>
+            <a href="./paginas/dorlombar/" class="specialty-link">
+              <span>Ler artigo completo</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INFORMAÇÕES PARA PACIENTES & CONVÊNIOS -->
+    <section id="convenios" class="section-padding section-subtle" aria-labelledby="convenios-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Atendimento ao Paciente</span>
+          <h2 id="convenios-heading" class="section-title">Orientações para Consulta e Convênios</h2>
+          <p class="section-subtitle">
+            Para uma avaliação neurocirúrgica completa e individualizada, confira as orientações práticas e os planos de saúde atendidos.
+          </p>
+        </header>
+
+        <!-- Guia de Preparação para a Consulta -->
+        <div class="patient-guide-grid" aria-label="Como se preparar para a consulta">
+          <div class="patient-guide-card">
+            <span class="guide-step-num" aria-hidden="true">1</span>
+            <h3>Exames de Imagem e Laudos</h3>
+            <p>
+              Se já tiver exames, traga as imagens e os laudos, em formato físico ou digital. Não é necessário fazer novos exames por conta própria antes da avaliação.
+            </p>
+          </div>
+
+          <div class="patient-guide-card">
+            <span class="guide-step-num" aria-hidden="true">2</span>
+            <h3>Histórico Clínico e Medicações</h3>
+            <p>
+              Anote a evolução dos seus sintomas, tratamentos ou fisioterapias já realizados e a lista atualizada de medicamentos de uso contínuo (especialmente anticoagulantes ou analgésicos).
+            </p>
+          </div>
+
+          <div class="patient-guide-card">
+            <span class="guide-step-num" aria-hidden="true">3</span>
+            <h3>Decisão Compartilhada</h3>
+            <p>
+              Durante a consulta, todas as opções terapêuticas — conservadoras, intervencionistas da dor ou microcirúrgicas — são explicadas com clareza para uma tomada de decisão segura.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lista de Convênios Atendidos -->
+        <div class="convenios-wrapper">
+          <div class="convenios-header">
+            <div>
+              <h3>Convênios Médicos Atendidos</h3>
+              <p>Atendimento particular e pelos principais planos de saúde e autogestões em Fortaleza.</p>
+            </div>
+            <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira."
+               class="btn btn-secondary btn-sm"
+               target="_blank"
+               rel="noopener noreferrer">
+              Confirmar cobertura pelo WhatsApp
+            </a>
+          </div>
+
+          <ul class="convenios-grid" aria-label="Lista de convênios atendidos">
+            <li class="convenio-item"><img src="./assets/images/Logo-abertta.webp" alt="Abertta Saúde" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/Amil.webp" alt="Amil" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/assefaz-logo.webp" alt="Assefaz" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/banco-central-logo.webp" alt="PASBC — Banco Central" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/logo-bradesco.webp" alt="Bradesco Saúde" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/cafaz-logo.webp" alt="Cafaz Saúde" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/Camed-logo.webp" alt="Camed Saúde" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/capesesp-logo.webp" alt="Capesesp" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/logo-cassi.webp" alt="Cassi" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/Conab-logo.webp" alt="Conab" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/fachesf-logo.webp" alt="Fachesf" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/famed-logo.webp" alt="Famed" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/fusex-logo.webp" alt="Fusex" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/fusma-logo-1.webp" alt="Fusma" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/Geap-Saude-logo.webp" alt="Geap Saúde" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/petrobras-logo.webp" alt="Saúde Petrobras" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/postal-saude-logo.webp" alt="Postal Saúde" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/saude-caixa-logo.webp" alt="Saúde Caixa" loading="lazy" width="120" height="48"></li>
+            <li class="convenio-item"><img src="./assets/images/sulamerica-logo.webp" alt="SulAmérica Saúde" loading="lazy" width="120" height="48"></li>
           </ul>
-        </section>
+        </div>
+      </div>
+    </section>
 
-      </article>
+    <!-- 6. DÚVIDAS FREQUENTES -->
+    <section id="duvidas" class="section-padding section-surface" aria-labelledby="duvidas-heading">
+      <div class="container-narrow">
+        <header class="section-header">
+          <span class="eyebrow">Antes da consulta</span>
+          <h2 id="duvidas-heading" class="section-title">Dúvidas frequentes</h2>
+        </header>
+        <div class="faq-list">
+          <details><summary>Preciso de cirurgia para consultar um neurocirurgião?</summary><p>Não. A consulta permite avaliar seu caso e discutir as opções de cuidado, que podem incluir acompanhamento clínico, reabilitação ou procedimentos, conforme a indicação individual.</p></details>
+          <details><summary>O que devo levar à primeira consulta?</summary><p>Leve documento de identificação, carteira do convênio se houver, lista dos medicamentos e exames que já realizou, com imagens e laudos. Confirme com a recepção se o seu plano exige encaminhamento ou autorização.</p></details>
+          <details><summary>Meu plano de saúde é atendido?</summary><p>Confira a <a href="#convenios">lista de convênios</a> e confirme a cobertura com a recepção antes do agendamento. A cobertura pode variar conforme o produto contratado e o procedimento.</p></details>
+          <details><summary>Como consultar os horários disponíveis?</summary><p>Entre em contato pelo <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira." target="_blank" rel="noopener noreferrer">WhatsApp da recepção</a> ou ligue para <a href="tel:+558532240755">(85) 3224-0755</a>. A equipe informa os horários disponíveis e orienta o agendamento.</p></details>
+          <details><summary>Posso usar o WhatsApp em uma emergência?</summary><p>O canal é destinado a agendamentos. Em caso de sintomas súbitos, como alteração da fala ou perda de força, procure uma emergência ou ligue para o <a href="tel:192">SAMU 192</a>. Não aguarde resposta da recepção.</p></details>
+        </div>
+      </div>
+    </section>
 
-      <!--
-        =====================================================
-        #CONTACT
-        =====================================================
-      -->
-      <article class="contact" data-page="contato">
-
-        <header>
-          <h2 class="h2 article-title">Contato</h2>
+    <!-- 7. LOCALIZAÇÃO E AGENDAMENTO (CONTATO) -->
+    <section id="contato" class="section-padding" aria-labelledby="contato-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Localização &amp; Agendamento</span>
+          <h2 id="contato-heading" class="section-title">Consultório e Canais de Contato</h2>
+          <p class="section-subtitle">
+            Atendimento presencial na Aldeota, em Fortaleza-CE, com estrutura completa e fácil acesso.
+          </p>
         </header>
 
-        <section class="mapbox" data-mapbox>
-          <figure>
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <div>
+              <h3 class="contact-clinic-name">Clínica Neurocirúrgica de Fortaleza</h3>
+              <p class="contact-clinic-subtitle">Consultório do Dr. Carlos Cezar Sousa de Lira</p>
+
+              <div class="contact-details-list">
+                <div class="contact-detail-row">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="contact-detail-text">
+                    <strong>Endereço</strong>
+                    <p>Rua Costa Barros, 2377 — Aldeota<br>Fortaleza - CE, CEP 60160-281</p>
+                  </div>
+                </div>
+
+                <div class="contact-detail-row">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div class="contact-detail-text">
+                    <strong>Telefone Fixo</strong>
+                    <p><a href="tel:+558532240755">(85) 3224-0755</a></p>
+                  </div>
+                </div>
+
+                <div class="contact-detail-row">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </div>
+                  <div class="contact-detail-text">
+                    <strong>Agendamento via WhatsApp</strong>
+                    <p>
+                      <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira."
+                         target="_blank"
+                         rel="noopener noreferrer">
+                        (85) 99638-2409 — Atendimento à Recepção
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-actions-stack">
+              <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira."
+                 class="btn btn-primary"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <span>Agendar Consulta via WhatsApp</span>
+              </a>
+              <a href="tel:+558532240755" class="btn btn-secondary">
+                <span>Ligar para (85) 3224-0755</span>
+              </a>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Cl%C3%ADnica%20Neurocir%C3%BArgica%20de%20Fortaleza%2C%20Rua%20Costa%20Barros%2C%202377%2C%20Fortaleza%2C%20CE" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Como chegar ao consultório</a>
+              <p>Confirme com a recepção os dias e horários disponíveis. O WhatsApp é destinado a agendamentos, não a emergências.</p>
+            </div>
+          </div>
+
+          <div class="map-card">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.352475093104!2d-38.502601399999996!3d-3.733129500000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c748610bfd8c41%3A0x8b828d4dae410d28!2sCl%C3%ADnica%20Neurocir%C3%BArgica%20de%20Fortaleza!5e0!3m2!1spt-BR!2sbr!4v1739318274185!5m2!1spt-BR!2sbr"
-              width="400" height="300" loading="lazy"
-              title="Mapa — Clínica Neurocirúrgica de Fortaleza">
+              width="600"
+              height="450"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa de localização — Clínica Neurocirúrgica de Fortaleza, Rua Costa Barros, 2377, Aldeota">
             </iframe>
-          </figure>
-        </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section class="contact-form">
-          <h3 class="h3">Endereço e telefone de contato:</h3>
-          <p>Rua Costa Barros, 2373 - Aldeota, Fortaleza - CE, 60160-281</p>
-          <p>Telefone: <a href="tel:+558532240755">(85) 3224-0755</a></p>
-          <p style="margin-top: 16px;">
-            <a href="https://wa.me/5585996382409"
-               class="btn-agendar"
-               onclick="trackWhatsAppConversion()"
-               target="_blank"
-               rel="noopener">
-              Agendar Consulta via WhatsApp
-            </a>
-          </p>
-        </section>
-
-      </article>
-
-      <!--
-        CORREÇÃO 8: REMOVIDA a seção #PORTFOLIO inteira.
-        Continha projetos genéricos do template (Finance, Brawlhalla, MetaSpark, etc.)
-        que são completamente irrelevantes para um site médico.
-      -->
-
-    </div>
   </main>
 
-  <!--
-    CORREÇÃO 9: Botão flutuante movido para DENTRO do <body>,
-    com CSS corrigido (tamanhos em px/rem em vez de vw).
-  -->
+  <!-- ========================================================================
+       RODAPÉ INSTITUCIONAL (CONFORMIDADE CFM)
+       ======================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Dr. Carlos Cezar Sousa de Lira</h3>
+          <span class="footer-crm">Médico Neurocirurgião • CRM-CE 15597 | RQE 15534</span>
+          <p>
+            Membro Titular da Sociedade Brasileira de Neurocirurgia (SBN). Doutor pela UNESP. Atendimento em Neurocirurgia Vascular, Cirurgia da Coluna Vertebral, Patologias Cerebrais e Tratamento da Dor em Fortaleza-CE.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Áreas de Atuação</h4>
+          <ul class="footer-links">
+            <li><a href="./paginas/neurocirurgia-vascular/">Neurocirurgia Vascular</a></li>
+            <li><a href="./paginas/patologias-cerebrais/">Patologias Cerebrais</a></li>
+            <li><a href="./paginas/coluna/">Cirurgia da Coluna</a></li>
+            <li><a href="./paginas/tratamento-dor/">Tratamento da Dor</a></li>
+            <li><a href="./paginas/dorlombar/">Guia: Dor Lombar e Tratamentos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação &amp; Contato</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#trajetoria">Formação e Currículo</a></li>
+            <li><a href="#producao-cientifica">Artigos</a></li>
+            <li><a href="#convenios">Convênios Atendidos</a></li>
+            <li><a href="tel:+558532240755">Tel: (85) 3224-0755</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          As informações contidas neste site possuem caráter exclusivamente educativo e informativo, em observância às normas do Conselho Federal de Medicina (Resolução CFM nº 2.336/2023), e não substituem a consulta médica presencial.
+        </p>
+        <p>&copy; Dr. Carlos Cezar Sousa de Lira. Todos os direitos reservados.</p>
+      </div>
+        <div class="privacy-links">
+          <a href="./paginas/privacidade/">Política de privacidade</a>
+          <button type="button" data-cookie-settings>Preferências de cookies</button>
+        </div>
+      </div>
+  </footer>
+
+  <!-- Botão Flutuante Discreto de Agendamento via WhatsApp -->
   <div class="floating-button" id="floating-wpp">
-    <a href="https://wa.me/5585996382409"
+    <a href="https://wa.me/5585996382409?text=Ol%C3%A1%21%20Gostaria%20de%20informa%C3%A7%C3%B5es%20para%20agendar%20uma%20consulta%20com%20o%20Dr.%20Carlos%20Lira."
        target="_blank"
-       rel="noopener"
-       title="Agendar consulta via WhatsApp"
-       onclick="trackWhatsAppConversion()">
-      <span class="fab-icon">
-        <svg fill="#FFF" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+       rel="noopener noreferrer"
+       aria-label="Agendar consulta via WhatsApp">
+      <span class="fab-icon" aria-hidden="true">
+        <svg fill="currentColor" width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="m15.271 13.21c.578.185 1.078.416 1.543.7l-.031-.018c.529.235.986.51 1.403.833l-.015-.011c.02.061.032.13.032.203 0 .011 0 .021-.001.032v-.001c-.015.429-.11.832-.271 1.199l.008-.021c-.231.463-.616.82-1.087 1.01l-.014.005c-.459.243-1.001.393-1.576.411h-.006c-1.1-.146-2.094-.484-2.988-.982l.043.022c-1.022-.468-1.895-1.083-2.636-1.829l-.001-.001c-.824-.857-1.579-1.795-2.248-2.794l-.047-.074c-.636-.829-1.041-1.866-1.1-2.995l-.001-.013v-.124c.032-.975.468-1.843 1.144-2.447l.003-.003c.207-.206.491-.335.805-.341h.001c.101.003.198.011.292.025l-.013-.002c.087.013.188.021.292.023h.003c.019-.002.04-.003.062-.003.13 0 .251.039.352.105l-.002-.001c.107.118.189.261.238.418l.002.008q.124.31.512 1.364c.135.314.267.701.373 1.099l.014.063c-.076.361-.268.668-.533.889l-.003.002q-.535.566-.535.72c.004.088.034.168.081.234l-.001-.001c.405.829.936 1.533 1.576 2.119l.005.005c.675.609 1.446 1.132 2.282 1.54l.059.026c.097.063.213.103.339.109h.002q.233 0 .838-.752t.804-.752zm-3.147 8.216h.022c1.357 0 2.647-.285 3.814-.799l-.061.024c2.356-.994 4.193-2.831 5.163-5.124l.024-.063c.49-1.113.775-2.411.775-3.775s-.285-2.662-.799-3.837l.024.062c-.994-2.356-2.831-4.193-5.124-5.163l-.063-.024c-1.113-.49-2.411-.775-3.775-.775s-2.662.285-3.837.799l.062-.024c-2.356.994-4.193 2.831-5.163 5.124l-.024.063c-.49 1.117-.775 2.419-.775 3.787 0 2.141.698 4.12 1.879 5.72l-.019-.026-1.225 3.613 3.752-1.194c1.49 1.01 3.327 1.612 5.305 1.612h.047zm0-21.426h.033c1.628 0 3.176.342 4.575.959l-.073-.029c2.825 1.197 5.028 3.4 6.196 6.149l.029.076c.588 1.337.93 2.896.93 4.535s-.342 3.198-.959 4.609l.029-.074c-1.197 2.825-3.4 5.028-6.149 6.196l-.076.029c-1.327.588-2.875.93-4.503.93-.011 0-.023 0-.034 0h.002c-.016 0-.034 0-.053 0-2.059 0-3.992-.541-5.664-1.488l.057.03-6.465 2.078 2.109-6.279c-1.051-1.714-1.674-3.789-1.674-6.01 0-1.646.342-3.212.959-4.631l-.029.075c1.197-2.825 3.4-5.028 6.149-6.196l.076-.029c1.327-.588 2.875-.93 4.503-.93h.033-.002z"/>
         </svg>
       </span>
@@ -570,23 +822,8 @@
     </a>
   </div>
 
-  <!--
-    CORREÇÃO 10: Footer com CRM/RQE (exigência CFM).
-  -->
-  <footer class="site-footer">
-    <div class="footer-content">
-      <p>Dr. Carlos Cezar Sousa de Lira — Neurocirurgião</p>
-      <p>CRM-CE XXXXX | RQE XXXXX</p>
-      <p>Rua Costa Barros, 2373 — Aldeota, Fortaleza-CE | Tel: (85) 3224-0755</p>
-    </div>
-  </footer>
-
-  <!-- custom js link -->
-  <script src="./assets/js/script.js"></script>
-
-  <!-- ionicon link -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <!-- Script principal -->
+  <script src="./assets/js/script.js?v=20261210"></script>
 </body>
+
 </html>

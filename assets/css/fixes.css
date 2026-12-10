@@ -1,163 +1,264 @@
-/*
- * fixes.css — Correções prioritárias para drcarloslira.com.br
- * Adicione este arquivo APÓS o style.css original.
- *
- * Conteúdo:
- *  1. Badge CRM/RQE no sidebar
- *  2. Botão flutuante WhatsApp (corrigido de vw para px/rem)
- *  3. Footer com identificação profissional
- *  4. Botão de agendamento na página de contato
- *  5. Links nas especialidades
- *  6. Typo fix "Tratamendo" → corrigido no HTML
- */
-
-
-/* ==========================================================
-   1. BADGE CRM/RQE — exibido abaixo do título no sidebar
-   ========================================================== */
+/* ==========================================================================
+   fixes.css — Complementos de Acessibilidade, Impressão e Utilitários
+   Integrado ao Design System Light & Editorial Clínico (style.css)
+   ========================================================================== */
 
 .crm-badge {
-  display: inline-block;
-  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 12px;
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.76rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  color: hsl(45, 100%, 72%);
-  background: hsla(45, 100%, 72%, 0.1);
-  border: 1px solid hsla(45, 100%, 72%, 0.25);
+  color: var(--accent-gold);
+  background-color: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
   border-radius: 6px;
-  text-align: center;
-  white-space: nowrap;
 }
-
-
-/* ==========================================================
-   2. BOTÃO FLUTUANTE WHATSAPP — tamanhos em px/rem
-   Antes: usava vw (ilegível em mobile).
-   Agora: tamanhos fixos que funcionam em todos os dispositivos.
-   ========================================================== */
-
-.floating-button {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 1000;
-  transition: transform 0.3s ease;
-}
-
-.floating-button:hover {
-  transform: scale(1.05);
-}
-
-.floating-button a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  background-color: #1BD741;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 50px;
-  box-shadow: 0 4px 16px rgba(27, 215, 65, 0.35);
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.floating-button .fab-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.floating-button .fab-text {
-  white-space: nowrap;
-}
-
-/* Em telas pequenas, esconde o texto e mostra só o ícone */
-@media (max-width: 580px) {
-  .floating-button a {
-    padding: 14px;
-    border-radius: 50%;
-  }
-  .floating-button .fab-text {
-    display: none;
-  }
-}
-
-
-/* ==========================================================
-   3. FOOTER — identificação profissional (CFM)
-   ========================================================== */
-
-.site-footer {
-  background: hsl(240, 2%, 12%);
-  border-top: 1px solid hsl(0, 0%, 22%);
-  padding: 20px 24px;
-  text-align: center;
-  margin-top: 40px;
-}
-
-.site-footer .footer-content p {
-  font-size: 0.75rem;
-  color: hsl(0, 0%, 60%);
-  line-height: 1.8;
-  margin: 0;
-}
-
-.site-footer .footer-content p:first-child {
-  font-weight: 500;
-  color: hsl(0, 0%, 75%);
-}
-
-
-/* ==========================================================
-   4. BOTÃO DE AGENDAMENTO — página de contato
-   ========================================================== */
 
 .btn-agendar {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 28px;
-  background: #1BD741;
-  color: #fff;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 12px;
-  transition: background 0.2s, transform 0.2s;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  background-color: var(--bg-navy);
+  color: var(--text-on-navy);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-navy);
+  box-shadow: 0 4px 14px rgba(15, 30, 54, 0.16);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-agendar:hover {
-  background: #16c238;
+  background-color: var(--bg-navy-secondary);
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
-
-/* ==========================================================
-   5. LINKS NAS ESPECIALIDADES
-   ========================================================== */
-
-.service-item-title a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s;
+[hidden] {
+  display: none !important;
 }
 
-.service-item-title a:hover {
-  color: hsl(45, 100%, 72%);
+.hero-location {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
-.service-item-text a {
-  color: hsl(45, 100%, 72%);
-  text-decoration: none;
-}
-
-.service-item-text a:hover {
+.hero-location a,
+.editorial-content a,
+.privacy-content a,
+.emergency-notice a {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.emergency-notice {
+  padding: 22px 24px;
+  margin-block: 24px;
+  background: #FFF3F1;
+  border: 1px solid #E6B6AF;
+  border-left: 4px solid #9C2F25;
+  border-radius: var(--radius-md);
+  color: #74271F;
+}
+
+.emergency-notice h2,
+.emergency-notice h3 {
+  color: #74271F;
+  margin: 0 0 10px;
+  border: 0;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.emergency-notice p {
+  color: #74271F;
+  margin-bottom: 10px;
+}
+
+.emergency-notice p:last-child {
+  margin-bottom: 0;
+}
+
+.emergency-notice a {
+  color: #74271F;
+  font-weight: 600;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-list details {
+  padding: 20px 24px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--accent-gold-border);
+  border-radius: 50%;
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-list details[open] {
+  border-color: var(--accent-gold-border);
+}
+
+.faq-list details p {
+  margin-top: 14px;
+}
+
+.content-updated {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 18px;
+}
+
+.reference-list {
+  list-style: decimal;
+  padding-left: 24px;
+}
+
+.reference-list li {
+  padding-left: 4px;
+  margin-bottom: 12px;
+}
+
+.privacy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 20px;
+}
+
+.privacy-links a,
+.privacy-links button {
+  color: var(--text-on-navy-muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+}
+
+.privacy-content h2 {
+  margin: 32px 0 12px;
+  font-size: 1.4rem;
+}
+
+.privacy-content p {
+  margin-block: 12px;
+}
+
+.cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2000;
+  width: min(460px, calc(100% - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.cookie-banner h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.cookie-banner p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.cookie-banner a {
+  text-decoration: underline;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cookie-actions .btn {
+  flex: 1 1 150px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .cookie-banner {
+    left: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    padding: 18px;
+  }
+
+  .cookie-actions .btn {
+    flex-basis: 0;
+  }
+
+  .consent-visible .floating-button {
+    visibility: hidden;
+  }
+}
+
+@media print {
+  .site-header,
+  .floating-button,
+  .institutional-cta-banner,
+  .map-card {
+    display: none !important;
+  }
+  .cookie-banner,
+  .privacy-links {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
 }

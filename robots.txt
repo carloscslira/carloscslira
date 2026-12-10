@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drcarloslira.com.br/sitemap.xml

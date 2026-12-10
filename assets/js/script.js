@@ -1,193 +1,142 @@
 'use strict';
 
+/**
+ * Dr. Carlos Cezar Sousa de Lira — Neurocirurgião (CRM-CE 15597 | RQE 15534)
+ * Navegação e medição de cliques autorizada pelo visitante.
+ */
 
-
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); };
-
-
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-if (sidebar && sidebarBtn) {
-  sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-}
-
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
+window.trackWhatsAppClick = function (link) {
+  if (window.sitePrivacy && window.sitePrivacy.advertisingAllowed() && typeof window.gtag === 'function') {
+    window.gtag('event', 'whatsapp_click', {
+      send_to: 'AW-16897215230',
+      link_location: link.closest('header') ? 'header' : link.closest('main') ? 'content' : 'floating'
+    });
+    // Esta ação do Google Ads mede contato iniciado, não consulta confirmada.
+    window.gtag('event', 'conversion', {
+      send_to: 'AW-16897215230/1qqXCK3QrqMaEP6VnPk-'
+    });
+  }
 };
 
-// add click event to all modal items
-if (
-  testimonialsItem.length &&
-  modalContainer &&
-  modalCloseBtn &&
-  overlay &&
-  modalImg &&
-  modalTitle &&
-  modalText
-) {
-  for (let i = 0; i < testimonialsItem.length; i++) {
+document.addEventListener('DOMContentLoaded', function () {
+  const header = document.querySelector('.site-header');
+  const mobileToggle = document.querySelector('[data-mobile-toggle]');
+  const primaryNav = document.querySelector('[data-primary-nav]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
 
-    testimonialsItem[i].addEventListener("click", function () {
-
-      modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-      modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-      modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-      modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-      testimonialsModalFunc();
-
-    });
-
-  }
-
-  // add click event to modal close button
-  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-  overlay.addEventListener("click", testimonialsModalFunc);
-}
-
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
+  // 1. Estado de rolagem do cabeçalho fixo
+  const updateHeaderState = function () {
+    if (!header) return;
+    if (window.scrollY > 12) {
+      header.classList.add('scrolled');
     } else {
-      filterItems[i].classList.remove("active");
+      header.classList.remove('scrolled');
     }
+  };
+  updateHeaderState();
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
 
-  }
+  // 2. Menu mobile acessível (WCAG 2.2 AA)
+  const closeMobileMenu = function () {
+    if (!mobileToggle || !primaryNav) return;
+    primaryNav.classList.remove('is-open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+  };
 
-};
+  const openMobileMenu = function () {
+    if (!mobileToggle || !primaryNav) return;
+    primaryNav.classList.add('is-open');
+    mobileToggle.setAttribute('aria-expanded', 'true');
+    mobileToggle.setAttribute('aria-label', 'Fechar menu de navegação');
+  };
 
-if (select && selectValue && selectItems.length) {
-  select.addEventListener("click", function () { elementToggleFunc(this); });
-
-  // add event in all select items
-  for (let i = 0; i < selectItems.length; i++) {
-    selectItems[i].addEventListener("click", function () {
-
-      let selectedValue = this.innerText.toLowerCase();
-      selectValue.innerText = this.innerText;
-      elementToggleFunc(select);
-      filterFunc(selectedValue);
-
-    });
-  }
-}
-
-// add event in all filter button items for large screen
-if (filterBtn.length) {
-  let lastClickedBtn = filterBtn[0];
-
-  for (let i = 0; i < filterBtn.length; i++) {
-
-    filterBtn[i].addEventListener("click", function () {
-
-      let selectedValue = this.innerText.toLowerCase();
-      if (selectValue) selectValue.innerText = this.innerText;
-      filterFunc(selectedValue);
-
-      if (lastClickedBtn) lastClickedBtn.classList.remove("active");
-      this.classList.add("active");
-      lastClickedBtn = this;
-
-    });
-
-  }
-}
-
-
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-if (form && formBtn && formInputs.length) {
-  for (let i = 0; i < formInputs.length; i++) {
-    formInputs[i].addEventListener("input", function () {
-
-      // check form validation
-      if (form.checkValidity()) {
-        formBtn.removeAttribute("disabled");
+  if (mobileToggle && primaryNav) {
+    const compactHeader = window.matchMedia('(max-width: 1199px)');
+    compactHeader.addEventListener('change', closeMobileMenu);
+    mobileToggle.addEventListener('click', function () {
+      const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMobileMenu();
       } else {
-        formBtn.setAttribute("disabled", "");
+        openMobileMenu();
       }
-
     });
-  }
-}
 
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-if (navigationLinks.length && pages.length) {
-  for (let i = 0; i < navigationLinks.length; i++) {
-    navigationLinks[i].addEventListener("click", function () {
-
-      for (let i = 0; i < pages.length; i++) {
-        if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-          pages[i].classList.add("active");
-          navigationLinks[i].classList.add("active");
-          window.scrollTo(0, 0);
-        } else {
-          pages[i].classList.remove("active");
-          navigationLinks[i].classList.remove("active");
-        }
-      }
-
-    });
-  }
-}
-
-// fire conversion only on real WhatsApp click
-const trackableLinks = document.querySelectorAll("[data-track-conversion]");
-if (trackableLinks.length && typeof window.gtag === "function") {
-  for (let i = 0; i < trackableLinks.length; i++) {
-    trackableLinks[i].addEventListener("click", function () {
-      window.gtag("event", "conversion", {
-        send_to: "AW-16897215230/1qqXCK3QrqMaEP6VnPk-",
-        value: 1.0,
-        currency: "BRL"
+    // Fecha ao clicar em um link de âncora
+    primaryNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        closeMobileMenu();
       });
     });
+
+    // Fecha ao pressionar Escape
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+        closeMobileMenu();
+        mobileToggle.focus();
+      }
+    });
+
+    // Fecha ao clicar fora do menu
+    document.addEventListener('click', function (event) {
+      if (
+        primaryNav.classList.contains('is-open') &&
+        !primaryNav.contains(event.target) &&
+        !mobileToggle.contains(event.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
   }
-}
+
+  // 3. Destaque automático da seção ativa na barra de navegação
+  if ('IntersectionObserver' in window && navLinks.length > 0) {
+    const sections = [];
+    navLinks.forEach(function (link) {
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.length > 1) {
+        const section = document.querySelector(targetId);
+        if (section) sections.push(section);
+      }
+    });
+
+    if (sections.length > 0) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navLinks.forEach(function (link) {
+                const isMatch = link.getAttribute('href') === id;
+                link.classList.toggle('active', isMatch);
+                if (isMatch) {
+                  link.setAttribute('aria-current', 'true');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+              });
+            }
+          });
+        },
+        {
+          rootMargin: '-25% 0px -60% 0px',
+          threshold: 0
+        }
+      );
+
+      sections.forEach(function (section) {
+        observer.observe(section);
+      });
+    }
+  }
+
+  // 4. Clique de contato, sem registrar sintomas, mensagens ou dados do paciente.
+  const trackableLinks = document.querySelectorAll('a[href^="https://wa.me/"]');
+  trackableLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      window.trackWhatsAppClick(link);
+    });
+  });
+
+});
